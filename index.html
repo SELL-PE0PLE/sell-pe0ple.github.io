@@ -6,166 +6,320 @@
     <title>Brawl Stars — Store</title>
     <style>
         :root {
-            --bg-body: #181920; --bg-header: #0d0e12; --bg-card: #24252e;
-            --bg-card-hover: #2d2f3a; --text-primary: #ffffff; --text-secondary: #8c8f99;
-            --footer-bg: #000000; --border-subtle: rgba(255, 255, 255, 0.16);
-            --accent-purple: #7c4dff; --accent-gold: #ffbe2e;
+            --bg-body: #181920;
+            --bg-header: #0d0e12;
+            --bg-card: #24252e;
+            --bg-card-hover: #2d2f3a;
+            --text-primary: #ffffff;
+            --text-secondary: #8c8f99;
+            --footer-bg: #000000;
+            --border-subtle: rgba(255, 255, 255, 0.16);
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-        body { background-color: var(--bg-body); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; }
-        a { text-decoration: none; color: inherit; }
-        header { background-color: var(--bg-header); padding: 12px 20px; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
-        .header-inner { max-width: 1040px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-        .header-left, .header-actions { display: flex; align-items: center; gap: 10px; }
-        .back-link { display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-secondary); padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); }
-        .back-link:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
-        .logo-store { display: inline-flex; align-items: center; height: 36px; }
-        .logo-store img { height: 100%; width: auto; display: block; }
-        .profile-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--bg-card); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 999px; padding: 4px 12px 4px 4px; font-size: 0.82rem; font-weight: 600; }
-        .profile-pill img.avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
-        .profile-pill img.scid { height: 16px; width: auto; }
-        .cart-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-purple); color: #fff; border: none; border-radius: 12px; padding: 9px 14px; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
-        .cart-badge { background: #0d0e12; color: var(--accent-gold); border-radius: 999px; padding: 2px 7px; font-size: 0.75rem; font-weight: 800; }
-        .subnav { background: rgba(13, 14, 18, 0.92); border-bottom: 1px solid rgba(255, 255, 255, 0.06); overflow-x: auto; }
-        .subnav-inner { max-width: 1040px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-        .nav-tab { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px; font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); background: transparent; border: 1px solid transparent; cursor: pointer; }
-        .nav-tab:hover, .nav-tab.active { color: #fff; background: var(--bg-card); border-color: rgba(255, 255, 255, 0.12); }
-        .nav-tab img { width: 18px; height: 18px; object-fit: contain; }
-        .hero { max-width: 1040px; width: 100%; margin: 24px auto 0; padding: 0 16px; }
-        .hero-box { position: relative; border-radius: 24px; overflow: hidden; background: #141625 url("https://store.supercell.com/public/intro-bg-brawl-HHGCRGQX.webp") center/cover no-repeat; border: 1px solid rgba(255, 255, 255, 0.1); padding: 32px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45); }
-        .hero-box::before { content: ""; position: absolute; inset: 0; background: linear-gradient(95deg, rgba(13, 14, 18, 0.92) 0%, rgba(13, 14, 18, 0.65) 55%, rgba(13, 14, 18, 0.35) 100%); z-index: 0; }
-        .hero-content, .hero-art { position: relative; z-index: 1; }
-        .hero-content { max-width: 560px; }
-        .hero-badge-row { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-        .hero-badge-row img { height: 30px; width: auto; }
-        .bonus-tag { background: rgba(124, 77, 255, 0.25); border: 1px solid rgba(179, 136, 255, 0.45); color: #e4d7ff; padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-        .hero h1 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); font-weight: 800; margin-bottom: 10px; }
-        .hero p { color: #c8ccd6; font-size: 0.96rem; line-height: 1.5; }
-        .hero-art img.cover { width: 128px; height: 128px; border-radius: 22px; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.16); }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        header {
+            background-color: var(--bg-header);
+            padding: 14px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .logo-store {
+            display: inline-flex;
+            align-items: center;
+            height: 40px;
+        }
+
+        .logo-store img {
+            height: 100%;
+            width: auto;
+            display: block;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .back-btn:hover {
+            background-color: var(--bg-card-hover);
+        }
+
+        .back-btn img {
+            height: 14px;
+            width: auto;
+            display: block;
+        }
+
+        main {
+            flex: 1;
+            max-width: 820px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 32px 16px 64px;
+        }
+
+        .game-page-card {
+            background-color: var(--bg-card);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        .game-hero {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #12131a url("https://store.supercell.com/public/intro-bg-brawl-HHGCRGQX.webp") center/cover no-repeat;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .game-hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(24, 25, 32, 0.96), rgba(24, 25, 32, 0.15) 60%);
+        }
+
+        .game-hero-inner {
+            position: relative;
+            z-index: 1;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .game-icon {
+            width: 84px;
+            height: 84px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+        }
+
+        .game-title h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .game-title p {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+        }
+
+        .game-body {
+            padding: 22px 24px 28px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            background-color: var(--footer-bg);
+            color: #ffffff;
+            padding: 36px 24px 48px;
+        }
+
+        .footer-container {
+            max-width: 760px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-section {
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .footer-heading {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 14px;
+        }
+
+        .socials-list {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .socials-list img {
+            height: 20px;
+            width: auto;
+            display: block;
+        }
+
+        .stores-list {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .stores-list img {
+            height: 36px;
+            width: auto;
+            display: block;
+        }
+
+        .footer-legal-section {
+            padding-bottom: 28px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .footer-legal-section a {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #ffffff;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 1px;
+        }
+
+        .footer-bottom-row {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .footer-address {
+            font-size: 0.75rem;
+            line-height: 1.65;
+            color: #8c8f99;
+        }
+
+        .footer-logo-placeholder img {
+            height: 38px;
+            width: auto;
+            display: block;
+        }
     </style>
 </head>
 <body>
-    <header><div class="header-inner"><div class="header-left"><a href="index%20(3)_2.html" class="back-link"><img src="https://store.supercell.com/public/brawl-arrow-FC7SNOLI.png" alt="" style="height:14px;">Игры</a><a href="#" class="logo-store"><img src="https://store.supercell.com/public/store_logo_light-EQENP7OD.svg" alt="STORE"></a></div><div class="header-actions"><div class="profile-pill"><img class="avatar" src="https://cdn.id.supercell.com/social/profile-image/61-d50187ac-acd2-409b-b0a0-bfcca30a03ad/c2308dc5-b078-4bd2-b0b3-3ec26966be8a.jpg" alt="Профиль"><img class="scid" src="https://store.supercell.com/public/icon-SCID-7NEKYBFJ.svg" alt="SCID"><span>ID</span></div><button class="cart-btn" id="openCartBtn" type="button"><span>Корзина</span><span class="cart-badge" id="cartCount">0</span></button></div></div></header>
-    <nav class="subnav"><div class="subnav-inner"><button class="nav-tab active" data-filter="all">Все предложения</button><button class="nav-tab" data-filter="pass"><img src="https://store.supercell.com/public/pass-icon-2SY6CSFO.webp" alt="">Pass</button><button class="nav-tab" data-filter="keys"><img src="https://store.supercell.com/images/items/skin_key.webp" alt="">Ключи</button><button class="nav-tab" data-filter="gems"><img src="https://store.supercell.com/public/bs_icon_gem-75RIFPLZ.png" alt="">Гемы</button><button class="nav-tab" data-filter="offers">Спецпредложения</button></div></nav>
-    <section class="hero"><div class="hero-box"><div class="hero-content"><div class="hero-badge-row"><img src="https://store.supercell.com/public/badge-25-FYGMOV7V.webp" alt="Badge"><span class="bonus-tag">Бонусные очки в магазине</span></div><h1>Brawl Stars Store</h1><p>Пропуска, ключи, гемы и наборы с привязкой к Supercell ID. Выбирай нужный раздел или добавляй товары в корзину.</p></div><div class="hero-art"><img class="cover" src="https://store.supercell.com/public/brawlstars-mobile-EJTAQ5GX.webp" alt="Brawl Stars"></div></div></section>
-    <style>
-        main { flex: 1; max-width: 1040px; width: 100%; margin: 0 auto; padding: 28px 16px 64px; display: flex; flex-direction: column; gap: 36px; }
-        .section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-        .section-title-group { display: flex; align-items: center; gap: 10px; }
-        .section-title-group img { width: 26px; height: 26px; object-fit: contain; }
-        .section-header h2 { font-size: 1.22rem; font-weight: 800; }
-        .section-note { font-size: 0.8rem; color: var(--text-secondary); }
-        .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-        @media (min-width: 720px) { .shop-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
-        .offer-card { background-color: var(--bg-card); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid rgba(255, 255, 255, 0.06); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.32); transition: transform 0.2s ease, background-color 0.2s ease; }
-        .offer-card:hover { transform: translateY(-4px); background-color: var(--bg-card-hover); }
-        .offer-media { position: relative; aspect-ratio: 1 / 1; padding: 18px; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 45%, rgba(124, 77, 255, 0.22), rgba(24, 25, 32, 0.2) 70%); }
-        .offer-media img.item-img { max-width: 86%; max-height: 86%; object-fit: contain; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45)); }
-        .offer-tag { position: absolute; top: 10px; left: 10px; background: rgba(13, 14, 18, 0.85); border: 1px solid rgba(255, 255, 255, 0.14); color: var(--accent-gold); font-size: 0.7rem; font-weight: 800; padding: 3px 8px; border-radius: 8px; }
-        .offer-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
-        .offer-title { font-size: 0.96rem; font-weight: 700; }
-        .offer-sub { font-size: 0.78rem; color: var(--text-secondary); margin-top: 3px; }
-        .add-btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; border-radius: 12px; border: none; background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
-        .add-btn:hover { background: var(--accent-purple); }
-        .add-btn img { width: 14px; height: 14px; }
-    </style>
+
+    <header>
+        <div class="header-inner">
+            <a href="index%20(3).html" class="logo-store">
+                <img src="https://store.supercell.com/public/store_logo_light-EQENP7OD.svg" alt="STORE">
+            </a>
+            <a href="index%20(3).html" class="back-btn">
+                <img src="https://store.supercell.com/public/brawl-arrow-FC7SNOLI.png" alt="">
+                Назад
+            </a>
+        </div>
+    </header>
+
     <main>
-        <section data-category="pass">
-            <div class="section-header"><div class="section-title-group"><img src="https://store.supercell.com/public/pass-icon-2SY6CSFO.webp" alt=""><h2>Brawl Pass &amp; Pro Pass</h2></div><span class="section-note">Прогресс и награды сезона</span></div>
-            <div class="shop-grid">
-                <article class="offer-card" data-id="bp-plus" data-title="Brawl Pass Plus" data-price="9.99"><div class="offer-media"><span class="offer-tag">XP</span><img class="item-img" src="https://store.supercell.com/public/pass-icon-2SY6CSFO.webp" alt="Brawl Pass Plus"></div><div class="offer-body"><div><div class="offer-title">Brawl Pass Plus</div><div class="offer-sub">С бонусным XP и наградами</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$9.99</button></div></article>
-                <article class="offer-card" data-id="pro-pass" data-title="Pro Pass" data-price="14.99"><div class="offer-media"><span class="offer-tag">PRO</span><img class="item-img" src="https://store.supercell.com/public/pro-pass-xp-CYFOTOCH.webp" alt="Pro Pass"></div><div class="offer-body"><div><div class="offer-title">Pro Pass</div><div class="offer-sub">Соревновательный трек</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$14.99</button></div></article>
-                <article class="offer-card" data-id="pass-1" data-title="Набор пропуска #1" data-price="6.99"><div class="offer-media"><img class="item-img" src="https://images.store.supercell.com/f6FcviE8A7G_DUPveZ41aNkE_sRhzIdlWgFgHB9cwGw/rs:fit:400:400/q:90/aHR0cHM6Ly9nYW1lLWFzc2V0cy5zdG9yZS5zdXBlcmNlbGwuY29tL2JyYXdsc3RhcnMvMzgyNjM4NzgtYjg2Yi00MGY1LWI4NjktODk4YmYyMWJlMTFmLnBuZw" alt=""></div><div class="offer-body"><div><div class="offer-title">Набор пропуска #1</div><div class="offer-sub">Ассет из списка</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$6.99</button></div></article>
-                <article class="offer-card" data-id="pass-2" data-title="Набор пропуска #2" data-price="19.99"><div class="offer-media"><img class="item-img" src="https://images.store.supercell.com/yvE59btnQw5vAnA-o6gTUE8xGBuPjquHOYeAMhH9eN4/rs:fit:400:400/q:90/aHR0cHM6Ly9nYW1lLWFzc2V0cy5zdG9yZS5zdXBlcmNlbGwuY29tL2JyYXdsc3RhcnMvY2M2NDg1YTItMGFkNy00NWQ5LThhNDQtOTc1ZjRlMThmMjY2LnBuZw" alt=""></div><div class="offer-body"><div><div class="offer-title">Набор пропуска #2</div><div class="offer-sub">Расширенный комплект</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$19.99</button></div></article>
+        <section class="game-page-card">
+            <div class="game-hero">
+                <div class="game-hero-inner">
+                    <img class="game-icon" src="https://store.supercell.com/public/brawlstars-mobile-EJTAQ5GX.webp" alt="Brawl Stars">
+                    <div class="game-title">
+                        <h1>Brawl Stars</h1>
+                        <p>Страница игры в Supercell Store</p>
+                    </div>
+                </div>
             </div>
-        </section>
-        <section data-category="keys">
-            <div class="section-header"><div class="section-title-group"><img src="https://store.supercell.com/images/items/skin_key.webp" alt=""><h2>Ключи</h2></div><span class="section-note">Скины, ресурсы, бойцы и бадди</span></div>
-            <div class="shop-grid">
-                <article class="offer-card" data-id="key-skin" data-title="Skin Key" data-price="4.99"><div class="offer-media"><img class="item-img" src="https://store.supercell.com/images/items/skin_key.webp" alt="Skin Key"></div><div class="offer-body"><div><div class="offer-title">Skin Key</div><div class="offer-sub">Ключ обликов</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$4.99</button></div></article>
-                <article class="offer-card" data-id="key-res" data-title="Resource Key" data-price="4.99"><div class="offer-media"><img class="item-img" src="https://store.supercell.com/images/items/resource_key.webp" alt="Resource Key"></div><div class="offer-body"><div><div class="offer-title">Resource Key</div><div class="offer-sub">Ключ ресурсов</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$4.99</button></div></article>
-                <article class="offer-card" data-id="key-brawler" data-title="Brawler Key" data-price="7.99"><div class="offer-media"><img class="item-img" src="https://store.supercell.com/images/items/brawler_key.webp" alt="Brawler Key"></div><div class="offer-body"><div><div class="offer-title">Brawler Key</div><div class="offer-sub">Ключ бойца</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$7.99</button></div></article>
-                <article class="offer-card" data-id="key-buddy" data-title="Buddy Key" data-price="5.99"><div class="offer-media"><img class="item-img" src="https://store.supercell.com/images/items/buddy_key.webp" alt="Buddy Key"></div><div class="offer-body"><div><div class="offer-title">Buddy Key</div><div class="offer-sub">Ключ напарника</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$5.99</button></div></article>
-            </div>
-        </section>
-        <section data-category="gems">
-            <div class="section-header"><div class="section-title-group"><img src="https://store.supercell.com/public/bs_icon_gem-75RIFPLZ.png" alt=""><h2>Гемы</h2></div><span class="section-note">Основная валюта</span></div>
-            <div class="shop-grid">
-                <article class="offer-card" data-id="gems-30" data-title="30 гемов" data-price="1.99"><div class="offer-media"><img class="item-img" src="https://images.store.supercell.com/93t-T_yVtoNka4LVz4F4aJjjx2CnGTgeAp_lTxysNk4/rs:fit:400:400/q:90/aHR0cHM6Ly9nYW1lLWFzc2V0cy5zdG9yZS5zdXBlcmNlbGwuY29tL3B1YmxpYy9icmF3bHN0YXJzLzUwMDAwMDAucG5n" alt="30 гемов"></div><div class="offer-body"><div><div class="offer-title">30 гемов</div><div class="offer-sub">Базовый пакет</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$1.99</button></div></article>
-                <article class="offer-card" data-id="gems-80" data-title="80 гемов" data-price="4.99"><div class="offer-media"><img class="item-img" src="https://images.store.supercell.com/4noDqu5YLnVggUliP_dzvTynAR6pBFed9Wx-hBhmmrA/rs:fit:400:400/q:90/aHR0cHM6Ly9nYW1lLWFzc2V0cy5zdG9yZS5zdXBlcmNlbGwuY29tL2JyYXdsc3RhcnMvYWY5ODVhNGYtMTk0Yy00YTJkLWIyZDEtNzlhZTU4YTdiZDBiLnBuZw" alt="80 гемов"></div><div class="offer-body"><div><div class="offer-title">80 гемов</div><div class="offer-sub">Популярный выбор</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$4.99</button></div></article>
-                <article class="offer-card" data-id="gems-170" data-title="170 гемов" data-price="9.99"><div class="offer-media"><img class="item-img" src="https://images.store.supercell.com/1mm6Kse3Ir_fIfVan0jpKY2hkN3Ybt-0ot3d2tFIbGs/rs:fit:400:400/q:90/aHR0cHM6Ly9nYW1lLWFzc2V0cy5zdG9yZS5zdXBlcmNlbGwuY29tL2JyYXdsc3RhcnMvMDBjYjhlOTktOWM0Ny00ZmM5LWIwYjMtM2RjZjAwMzc5ZTFjLnBuZw" alt="170 гемов"></div><div class="offer-body"><div><div class="offer-title">170 гемов</div><div class="offer-sub">Выгодный набор</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$9.99</button></div></article>
-                <article class="offer-card" data-id="gems-360" data-title="360 гемов" data-price="19.99"><div class="offer-media"><img class="item-img" src="https://images.store.supercell.com/9VQvCgQWu7_5cJJouf13CJg0zUDAhYQ_i8-uLLVLi5A/rs:fit:400:400/q:90/aHR0cHM6Ly9nYW1lLWFzc2V0cy5zdG9yZS5zdXBlcmNlbGwuY29tL2JyYXdsc3RhcnMvZjY3ZDVhZWQtMjk3ZC00OTZjLWJiZmQtM2QxMGE5MDg3YzQ1LnBuZw" alt="360 гемов"></div><div class="offer-body"><div><div class="offer-title">360 гемов</div><div class="offer-sub">Большой запас</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$19.99</button></div></article>
-            </div>
-        </section>
-        <section data-category="offers">
-            <div class="section-header"><div class="section-title-group"><img src="https://store.supercell.com/public/icon-clock-Z57X6P6O.png" alt=""><h2>Спецпредложения</h2></div><span class="section-note">Временные ассеты из списка</span></div>
-            <div class="shop-grid">
-                <article class="offer-card" data-id="offer-1" data-title="Пак #1" data-price="2.99"><div class="offer-media"><img class="item-img" src="https://images.store.supercell.com/e8QMJM-RbwNweDRKcoSs7hlUKKi7V_zY08Cw2AzWjyc/rs:fit:400:400/q:90/aHR0cHM6Ly9nYW1lLWFzc2V0cy5zdG9yZS5zdXBlcmNlbGwuY29tL3B1YmxpYy9icmF3bHN0YXJzLzUwMDAwMjMucG5n" alt="Пак #1"></div><div class="offer-body"><div><div class="offer-title">Пак #1</div><div class="offer-sub">Ограниченное предложение</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$2.99</button></div></article>
-                <article class="offer-card" data-id="offer-2" data-title="Пак #2" data-price="5.99"><div class="offer-media"><img class="item-img" src="https://images.store.supercell.com/FC_mCe4kUKRH2I1N8e5Jq-QxaO1QEnKOKoLn030UyYo/rs:fit:400:400/q:90/aHR0cHM6Ly9nYW1lLWFzc2V0cy5zdG9yZS5zdXBlcmNlbGwuY29tL2JyYXdsc3RhcnMvM2JjMGM0ZDEtNGJmOS00MzIxLWFmNzMtODI1ZDFiMGJkNjJhLnBuZw" alt="Пак #2"></div><div class="offer-body"><div><div class="offer-title">Пак #2</div><div class="offer-sub">Ограниченное предложение</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$5.99</button></div></article>
-                <article class="offer-card" data-id="offer-3" data-title="Пак #3" data-price="8.99"><div class="offer-media"><img class="item-img" src="https://images.store.supercell.com/Rwa6ep0ywS0tGsduo6p82J6x5QU03CFh2EpUyyRoZrk/rs:fit:400:400/q:90/aHR0cHM6Ly9nYW1lLWFzc2V0cy5zdG9yZS5zdXBlcmNlbGwuY29tL2JyYXdsc3RhcnMvYjBiNDIzNTgtYjI1Yy00ZWVlLTgxYTQtMTRlYWE2YzRhMTFkLnBuZw" alt="Пак #3"></div><div class="offer-body"><div><div class="offer-title">Пак #3</div><div class="offer-sub">Ограниченное предложение</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$8.99</button></div></article>
-                <article class="offer-card" data-id="offer-4" data-title="Пак #4" data-price="12.99"><div class="offer-media"><img class="item-img" src="https://images.store.supercell.com/MOp4XXPy8Nv9pBgSt2za9rM8jXRKw4UFpb_h9sRZGNc/rs:fit:400:400/q:90/aHR0cHM6Ly9nYW1lLWFzc2V0cy5zdG9yZS5zdXBlcmNlbGwuY29tL2JyYXdsc3RhcnMvNmZiODY5MWMtNTY2NC00NTE2LWFhMGMtODQzM2FlZGU2ZjM0LnBuZw" alt="Пак #4"></div><div class="offer-body"><div><div class="offer-title">Пак #4</div><div class="offer-sub">Ограниченное предложение</div></div><button class="add-btn" type="button"><img src="https://store.supercell.com/public/plus-sign-UVAVGR3V.png" alt="">$12.99</button></div></article>
+            <div class="game-body">
+                Динамичные бои 3 на 3 и королевская битва от Supercell.
             </div>
         </section>
     </main>
-    <style>
-        .promo-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
-        @media (min-width: 768px) { .promo-grid { grid-template-columns: 1fr 1fr; } }
-        .promo-card { border-radius: 22px; padding: 24px; border: 1px solid rgba(255, 255, 255, 0.1); background-size: cover; background-position: center; min-height: 190px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-        .promo-card.fanzone { background-image: linear-gradient(135deg, rgba(13, 14, 18, 0.88), rgba(13, 14, 18, 0.55)), url("https://store.supercell.com/public/fanzone_bg-L4KPKBHU.png"); }
-        .promo-card.creator { background-image: linear-gradient(135deg, rgba(13, 14, 18, 0.9), rgba(13, 14, 18, 0.55)), url("https://store.supercell.com/public/bs_store_code_bg_desktop-HAADGJHT.jpg"); }
-        .promo-card h3 { font-size: 1.15rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-        .promo-card h3 img { width: 24px; height: 24px; }
-        .promo-card p { font-size: 0.86rem; color: #d6d9e2; }
-        .creator-form { display: flex; gap: 8px; max-width: 360px; }
-        .creator-form input { flex: 1; background: rgba(13, 14, 18, 0.85); border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 10px; padding: 9px 12px; color: #fff; font-size: 0.86rem; }
-        .creator-form button { background: var(--accent-gold); color: #0d0e12; border: none; border-radius: 10px; padding: 0 16px; font-weight: 800; cursor: pointer; }
-        .partners-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-        .partners-strip img { height: 24px; width: auto; opacity: 0.85; }
-        .drawer-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); display: none; justify-content: flex-end; z-index: 200; }
-        .drawer-backdrop.open { display: flex; }
-        .drawer { width: min(400px, 100%); height: 100%; background: #14151c; border-left: 1px solid rgba(255, 255, 255, 0.1); padding: 22px 20px; display: flex; flex-direction: column; gap: 16px; }
-        .drawer-head { display: flex; align-items: center; justify-content: space-between; }
-        .drawer-items { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
-        .empty-cart { text-align: center; padding: 36px 12px; color: var(--text-secondary); }
-        .empty-cart img { width: 84px; margin-bottom: 12px; }
-        .cart-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg-card); padding: 10px 12px; border-radius: 12px; font-size: 0.86rem; }
-        .checkout-btn { width: 100%; padding: 12px; border: none; border-radius: 12px; background: var(--accent-purple); color: #fff; font-weight: 800; cursor: pointer; }
-        footer { background-color: var(--footer-bg); color: #fff; padding: 36px 24px 48px; }
-        .footer-container { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; }
-        .footer-section { padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid var(--border-subtle); }
-        .footer-heading { font-size: 0.78rem; font-weight: 700; margin-bottom: 14px; }
-        .socials-list, .stores-list { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-        .socials-list img { height: 20px; width: auto; display: block; }
-        .stores-list img { height: 36px; width: auto; display: block; }
-        .footer-legal-section { padding-bottom: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-        .footer-legal-section a { font-size: 0.76rem; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-        .footer-bottom-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
-        .footer-address { font-size: 0.75rem; line-height: 1.65; color: #8c8f99; }
-        .footer-logo-placeholder img { height: 38px; width: auto; display: block; }
-    </style>
-    <div class="promo-grid" style="max-width:1040px;width:100%;margin:0 auto 48px;padding:0 16px;">
-        <div class="promo-card fanzone"><div><h3><img src="https://store.supercell.com/public/bs_icon_fanzone-NPCMRD5F.png" alt="">Fan Zone</h3><p>Киберспортивные команды и активности для зрителей трансляций Brawl Stars.</p></div><div class="partners-strip"><img src="https://store.supercell.com/public/navi_logo-YTIXW43H.png" alt="NAVI"><img src="https://store.supercell.com/public/hmbl_logo-SZIRILCO.png" alt="HMBL"><img src="https://store.supercell.com/public/cr_logo-H453SL5Y.png" alt="CR"><img src="https://store.supercell.com/public/loud_logo-5IIIS4OJ.png" alt="LOUD"><img src="https://store.supercell.com/public/sk_logo-TXAVJ2LU.png" alt="SK"><img src="https://store.supercell.com/public/zeta_logo-W66TALCT.png" alt="ZETA"><img src="https://store.supercell.com/public/tribe_logo-4T4E3O63.png" alt="Tribe"></div></div>
-        <div class="promo-card creator"><div><h3>Код автора</h3><p>Поддержи любимого креатора при оформлении покупок в магазине.</p></div><form class="creator-form" id="creatorForm"><input type="text" id="creatorInput" placeholder="Например: BRAWL" maxlength="20"><button type="submit">Применить</button></form><div id="creatorStatus" style="font-size:0.8rem;color:var(--accent-gold);"></div></div>
-    </div>
-    <div class="drawer-backdrop" id="cartBackdrop"><aside class="drawer"><div class="drawer-head"><h3>Корзина</h3><button id="closeCartBtn" type="button" style="background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer;">✕</button></div><div class="drawer-items" id="cartItems"></div><div id="cartFooter" style="display:none;flex-direction:column;gap:10px;"><div style="display:flex;justify-content:space-between;font-weight:700;"><span>Итого:</span><span id="cartTotal">$0.00</span></div><button class="checkout-btn" id="clearCartBtn" type="button">Очистить корзину</button></div></aside></div>
-    <footer><div class="footer-container"><div class="footer-section"><div class="footer-heading">Подписывайтесь на нас</div><div class="socials-list"><a href="#"><img src="https://store.supercell.com/public/icon-social-youtube-white-7XU5RL6K.svg" alt="YouTube"></a><a href="#"><img src="https://store.supercell.com/public/icon-social-facebook-white-X4AT4QAO.svg" alt="Facebook"></a><a href="#"><img src="https://store.supercell.com/public/icon-social-instagram-white-MZZFPD5Q.svg" alt="Instagram"></a><a href="#"><img src="https://store.supercell.com/public/icon-social-twitter-white-6R2F3MXJ.svg" alt="Twitter"></a><a href="#"><img src="https://store.supercell.com/public/icon-social-linkedin-white-ZELLUILN.svg" alt="LinkedIn"></a><a href="#"><img src="https://store.supercell.com/public/icon-social-glassdoor-white-KWE72GGL.svg" alt="Glassdoor"></a></div></div><div class="footer-section"><div class="footer-heading">Скачайте наши игры</div><div class="stores-list"><a href="#"><img src="https://store.supercell.com/public/app-store_badge_en-DAPMSQAT.svg" alt="App Store"></a><a href="#"><img src="https://store.supercell.com/public/google-play-badge_en-4LWITXY4.png" alt="Google Play"></a></div></div><div class="footer-legal-section"><a href="#">Условия пользования</a><a href="#">Политика конфиденциальности</a><a href="#">Руководство для родителей</a><a href="#">Правила безопасной и честной игры</a><a href="#">Заявление о доступности</a><a href="#">Управление файлами cookie</a></div><div class="footer-bottom-row"><div class="footer-address">Supercell Oy<br>Jätkäsaarenlaituri 1<br>00180 Helsinki<br>Finland<br>Business ID 2336509-6</div><div class="footer-logo-placeholder"><img src="https://store.supercell.com/public/supercell-logo-white-VUO22QY7.svg" alt="Supercell"></div></div></div></footer>
-    <script>
-        const cart = new Map(), cartCountEl = document.getElementById('cartCount'), cartItemsEl = document.getElementById('cartItems'), cartTotalEl = document.getElementById('cartTotal'), cartFooterEl = document.getElementById('cartFooter'), backdrop = document.getElementById('cartBackdrop');
-        function renderCart() {
-            let qty = 0, sum = 0; cartItemsEl.innerHTML = '';
-            if (!cart.size) { cartItemsEl.innerHTML = '<div class="empty-cart"><img src="https://store.supercell.com/public/store_not_found_bag-VQPYKBHE.svg" alt="Пусто"><div>Корзина пока пуста</div></div>'; cartFooterEl.style.display = 'none'; }
-            else { cart.forEach((it) => { qty += it.qty; sum += it.qty * it.price; const r = document.createElement('div'); r.className = 'cart-row'; r.innerHTML = `<div><div style="font-weight:700;">${it.title}</div><div style="color:#8c8f99;font-size:0.78rem;">${it.qty} × $${it.price.toFixed(2)}</div></div><div style="font-weight:700;">$${(it.qty * it.price).toFixed(2)}</div>`; cartItemsEl.appendChild(r); }); cartTotalEl.textContent = `$${sum.toFixed(2)}`; cartFooterEl.style.display = 'flex'; }
-            cartCountEl.textContent = qty;
-        }
-        document.querySelectorAll('.offer-card .add-btn').forEach((b) => b.addEventListener('click', () => { const c = b.closest('.offer-card'); const prev = cart.get(c.dataset.id) || { title: c.dataset.title, price: parseFloat(c.dataset.price), qty: 0 }; prev.qty += 1; cart.set(c.dataset.id, prev); renderCart(); }));
-        document.getElementById('openCartBtn').addEventListener('click', () => backdrop.classList.add('open'));
-        document.getElementById('closeCartBtn').addEventListener('click', () => backdrop.classList.remove('open'));
-        backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.classList.remove('open'); });
-        document.getElementById('clearCartBtn').addEventListener('click', () => { cart.clear(); renderCart(); });
-        const sections = document.querySelectorAll('main > section[data-category]');
-        document.querySelectorAll('.nav-tab').forEach((t) => t.addEventListener('click', () => { document.querySelectorAll('.nav-tab').forEach((x) => x.classList.remove('active')); t.classList.add('active'); sections.forEach((s) => { s.style.display = (t.dataset.filter === 'all' || s.dataset.category === t.dataset.filter) ? '' : 'none'; }); }));
-        document.getElementById('creatorForm').addEventListener('submit', (e) => { e.preventDefault(); const v = document.getElementById('creatorInput').value.trim().toUpperCase(); document.getElementById('creatorStatus').textContent = v ? `Активен код автора: ${v}` : 'Код автора сброшен'; });
-        renderCart();
-    </script>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-heading">Подписывайтесь на нас</div>
+                <div class="socials-list">
+                    <a href="#"><img src="https://store.supercell.com/public/icon-social-youtube-white-7XU5RL6K.svg" alt="YouTube"></a>
+                    <a href="#"><img src="https://store.supercell.com/public/icon-social-facebook-white-X4AT4QAO.svg" alt="Facebook"></a>
+                    <a href="#"><img src="https://store.supercell.com/public/icon-social-instagram-white-MZZFPD5Q.svg" alt="Instagram"></a>
+                    <a href="#"><img src="https://store.supercell.com/public/icon-social-twitter-white-6R2F3MXJ.svg" alt="Twitter"></a>
+                    <a href="#"><img src="https://store.supercell.com/public/icon-social-linkedin-white-ZELLUILN.svg" alt="LinkedIn"></a>
+                    <a href="#"><img src="https://store.supercell.com/public/icon-social-glassdoor-white-KWE72GGL.svg" alt="Glassdoor"></a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <div class="footer-heading">Скачайте наши игры</div>
+                <div class="stores-list">
+                    <a href="#"><img src="https://store.supercell.com/public/app-store_badge_ru-W6RSHBI4.svg" alt="App Store"></a>
+                    <a href="#"><img src="https://store.supercell.com/public/google-play-badge_ru-7NHUGVX6.png" alt="Google Play"></a>
+                </div>
+            </div>
+
+            <div class="footer-legal-section">
+                <a href="#">Условия пользования</a>
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Руководство для родителей</a>
+                <a href="#">Правила безопасной и честной игры</a>
+                <a href="#">Заявление о доступности</a>
+                <a href="#">Управление файлами cookie</a>
+            </div>
+
+            <div class="footer-bottom-row">
+                <div class="footer-address">
+                    Supercell Oy<br>
+                    Jätkäsaarenlaituri 1<br>
+                    00180 Helsinki<br>
+                    Finland<br>
+                    Business ID 2336509-6
+                </div>
+                <div class="footer-logo-placeholder">
+                    <img src="https://store.supercell.com/public/supercell-logo-white-VUO22QY7.svg" alt="Supercell">
+                </div>
+            </div>
+        </div>
+    </footer>
+
 </body>
 </html>
