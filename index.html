@@ -36,342 +36,11 @@
             color: inherit;
         }
 
+        .hidden {
+            display: none !important;
+        }
+
         /* Шапка */
-        header {
-            background-color: var(--bg-header);
-            padding: 14px 20px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .header-inner {
-            max-width: 960px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-        }
-
-        .logo-store {
-            display: inline-flex;
-            align-items: center;
-            height: 40px;
-        }
-
-        .logo-store img {
-            height: 100%;
-            width: auto;
-            display: block;
-        }
-        /* Основной контейнер с карточками */
-        main {
-            flex: 1;
-            max-width: 820px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 32px 16px 64px;
-        }
-
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
-
-        .game-card {
-            background-color: var(--bg-card);
-            border-radius: 22px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .game-card:hover {
-            transform: translateY(-4px);
-            background-color: var(--bg-card-hover);
-            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-        }
-
-        .card-artwork {
-            width: 100%;
-            aspect-ratio: 4 / 4.3;
-            position: relative;
-            overflow: hidden;
-            background-color: transparent;
-        }
-
-        .card-artwork img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-        }
-
-        .card-footer {
-            padding: 16px 12px;
-            text-align: center;
-            background-color: transparent;
-        }
-
-        .card-footer h2 {
-            font-size: 1.02rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: 0.2px;
-        }
-
-        /* Подвал */
-        footer {
-            background-color: var(--footer-bg);
-            color: #ffffff;
-            padding: 36px 24px 48px;
-        }
-
-        .footer-container {
-            max-width: 760px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .footer-section {
-            padding-bottom: 24px;
-            margin-bottom: 24px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .footer-heading {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 14px;
-        }
-
-        .socials-list,
-        .stores-list {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            flex-wrap: wrap;
-        }
-
-        .stores-list {
-            gap: 12px;
-        }
-
-        .socials-list a,
-        .stores-list a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.2s;
-        }
-
-        .socials-list a:hover,
-        .stores-list a:hover {
-            opacity: 0.75;
-        }
-
-        .socials-list img {
-            height: 20px;
-            width: auto;
-            display: block;
-        }
-
-        .stores-list img {
-            height: 36px;
-            width: auto;
-            display: block;
-        }
-
-        .footer-legal-section {
-            padding-bottom: 28px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 12px;
-        }
-
-        .footer-legal-section a {
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: #ffffff;
-            text-decoration: underline;
-            text-underline-offset: 4px;
-            text-decoration-thickness: 1px;
-        }
-
-        .footer-bottom-row {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .footer-address {
-            font-size: 0.75rem;
-            line-height: 1.65;
-            color: var(--text-secondary);
-        }
-
-        .footer-logo-placeholder {
-            flex-shrink: 0;
-            display: flex;
-            align-items: flex-end;
-        }
-
-        .footer-logo-placeholder img {
-            height: 38px;
-            width: auto;
-            display: block;
-            margin-bottom: 2px;
-        }
-
-        @media (min-width: 768px) {
-            .games-grid {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 22px;
-            }
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <div class="header-inner">
-            <a href="./" class="logo-store">
-                <img src="https://store.supercell.com/public/store_logo_light-EQENP7OD.svg" alt="STORE">
-            </a>
-        </div>
-    </header>
-
-    <main>
-        <div class="games-grid">
-            <a href="./brawl-stars/" class="game-card">
-                <div class="card-artwork">
-                    <img src="https://store.supercell.com/public/brawlstars-mobile-EJTAQ5GX.webp" alt="Brawl Stars">
-                </div>
-                <div class="card-footer">
-                    <h2>Brawl Stars</h2>
-                </div>
-            </a>
-
-            <a href="./clash-of-clans/" class="game-card">
-                <div class="card-artwork">
-                    <img src="https://store.supercell.com/public/clashofclans-mobile-XVOJZAD5.webp" alt="Clash of Clans">
-                </div>
-                <div class="card-footer">
-                    <h2>Clash of Clans</h2>
-                </div>
-            </a>
-
-            <a href="./clash-royale/" class="game-card">
-                <div class="card-artwork">
-                    <img src="https://store.supercell.com/public/clashroyale-mobile-JRODZ3CS.webp" alt="Clash Royale">
-                </div>
-                <div class="card-footer">
-                    <h2>Clash Royale</h2>
-                </div>
-            </a>
-
-            <a href="./hay-day/" class="game-card">
-                <div class="card-artwork">
-                    <img src="https://store.supercell.com/public/hayday-mobile-RDQYKY3M.webp" alt="Hay Day">
-                </div>
-                <div class="card-footer">
-                    <h2>Hay Day</h2>
-                </div>
-            </a>
-        </div>
-    </main>
-
-    <footer>
-        <div class="footer-container">
-            <div class="footer-section">
-                <div class="footer-heading">Подписывайтесь на нас</div>
-                <div class="socials-list">
-                    <a href="#"><img src="https://store.supercell.com/public/icon-social-youtube-white-7XU5RL6K.svg" alt="YouTube"></a>
-                    <a href="#"><img src="https://store.supercell.com/public/icon-social-facebook-white-X4AT4QAO.svg" alt="Facebook"></a>
-                    <a href="#"><img src="https://store.supercell.com/public/icon-social-instagram-white-MZZFPD5Q.svg" alt="Instagram"></a>
-                    <a href="#"><img src="https://store.supercell.com/public/icon-social-twitter-white-6R2F3MXJ.svg" alt="Twitter"></a>
-                    <a href="#"><img src="https://store.supercell.com/public/icon-social-linkedin-white-ZELLUILN.svg" alt="LinkedIn"></a>
-                    <a href="#"><img src="https://store.supercell.com/public/icon-social-glassdoor-white-KWE72GGL.svg" alt="Glassdoor"></a>
-                </div>
-            </div>
-
-            <div class="footer-section">
-                <div class="footer-heading">Скачайте наши игры</div>
-                <div class="stores-list">
-                    <a href="#"><img src="https://store.supercell.com/public/app-store_badge_ru-W6RSHBI4.svg" alt="App Store"></a>
-                    <a href="#"><img src="https://store.supercell.com/public/google-play-badge_ru-7NHUGVX6.png" alt="Google Play"></a>
-                </div>
-            </div>
-
-            <div class="footer-legal-section">
-                <a href="#">Условия пользования</a>
-                <a href="#">Политика конфиденциальности</a>
-                <a href="#">Руководство для родителей</a>
-                <a href="#">Правила безопасной и честной игры</a>
-                <a href="#">Заявление о доступности</a>
-                <a href="#">Управление файлами cookie</a>
-            </div>
-
-            <div class="footer-bottom-row">
-                <div class="footer-address">
-                    Supercell Oy<br>
-                    Jätkäsaarenlaituri 1<br>
-                    00180 Helsinki<br>
-                    Finland<br>
-                    Business ID 2336509-6
-                </div>
-                <div class="footer-logo-placeholder">
-                    <img src="https://store.supercell.com/public/supercell-logo-white-VUO22QY7.svg" alt="Supercell">
-                </div>
-            </div>
-        </div>
-    </footer>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Brawl Stars — Store</title>
-    <style>
-        :root {
-            --bg-body: #181920;
-            --bg-header: #0d0e12;
-            --text-primary: #ffffff;
-            --text-secondary: #8c8f99;
-            --footer-bg: #000000;
-            --border-subtle: rgba(255, 255, 255, 0.16);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-primary);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
         header {
             background-color: var(--bg-header);
             padding: 14px 20px;
@@ -402,7 +71,7 @@
         }
 
         .back-link {
-            font-size: 0.9rem;
+            font-size: 0.92rem;
             color: var(--text-secondary);
             transition: color 0.2s;
         }
@@ -411,277 +80,8 @@
             color: var(--text-primary);
         }
 
-        .hero-bg {
-            flex: 1;
-            position: relative;
-            min-height: 62vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at 50% 30%, rgba(255, 196, 0, 0.18), transparent 55%),
-                linear-gradient(180deg, rgba(13, 14, 18, 0.45) 0%, rgba(24, 25, 32, 0.95) 100%),
-                url("https://store.supercell.com/public/brawlstars-mobile-EJTAQ5GX.webp") center top / cover no-repeat;
-        }
-
-        .hero-title {
-            position: relative;
-            z-index: 1;
-            font-size: clamp(2rem, 5vw, 3.25rem);
-            font-weight: 800;
-            letter-spacing: 0.4px;
-            text-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
-            padding: 0 16px;
-            text-align: center;
-        }
-
-        footer {
-            background-color: var(--footer-bg);
-            color: #ffffff;
-            padding: 36px 24px 48px;
-        }
-
-        .footer-container {
-            max-width: 760px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .footer-section {
-            padding-bottom: 24px;
-            margin-bottom: 24px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .footer-heading {
-            font-size: 0.78rem;
-            font-weight: 700;
-            margin-bottom: 14px;
-        }
-
-        .socials-list,
-        .stores-list {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-            flex-wrap: wrap;
-        }
-
-        .stores-list {
-            gap: 12px;
-        }
-
-        .socials-list img {
-            height: 20px;
-            width: auto;
-            display: block;
-        }
-
-        .stores-list img {
-            height: 36px;
-            width: auto;
-            display: block;
-        }
-
-        .footer-legal-section {
-            padding-bottom: 28px;
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 12px;
-        }
-
-        .footer-legal-section a {
-            font-size: 0.76rem;
-            font-weight: 600;
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
-
-        .footer-bottom-row {
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .footer-address {
-            font-size: 0.75rem;
-            line-height: 1.65;
-            color: var(--text-secondary);
-        }
-
-        .footer-logo-placeholder img {
-            height: 38px;
-            width: auto;
-            display: block;
-        }
-    </style>
-</head>
-<body>
-    <header>
-        <div class="header-inner">
-            <a href="../" class="logo-store">
-                <img src="https://store.supercell.com/public/store_logo_light-EQENP7OD.svg" alt="STORE">
-            </a>
-            <a href="../" class="back-link">← На главную</a>
-        </div>
-    </header>
-
-    <main class="hero-bg">
-        <h1 class="hero-title">Brawl Stars</h1>
-    </main>
-
-    <footer>
-        <div class="footer-container">
-            <div class="footer-section">
-                <div class="footer-heading">Подписывайтесь на нас</div>
-                <div class="socials-list">
-                    <a href="#"><img src="https://store.supercell.com/public/icon-social-youtube-white-7XU5RL6K.svg" alt="YouTube"></a>
-                    <a href="#"><img src="https://store.supercell.com/public/icon-social-facebook-white-X4AT4QAO.svg" alt="Facebook"></a>
-                    <a href="#"><img src="https://store.supercell.com/public/icon-social-instagram-white-MZZFPD5Q.svg" alt="Instagram"></a>
-                    <a href="#"><img src="https://store.supercell.com/public/icon-social-twitter-white-6R2F3MXJ.svg" alt="Twitter"></a>
-                    <a href="#"><img src="https://store.supercell.com/public/icon-social-linkedin-white-ZELLUILN.svg" alt="LinkedIn"></a>
-                    <a href="#"><img src="https://store.supercell.com/public/icon-social-glassdoor-white-KWE72GGL.svg" alt="Glassdoor"></a>
-                </div>
-            </div>
-
-            <div class="footer-section">
-                <div class="footer-heading">Скачайте наши игры</div>
-                <div class="stores-list">
-                    <a href="#"><img src="https://store.supercell.com/public/app-store_badge_ru-W6RSHBI4.svg" alt="App Store"></a>
-                    <a href="#"><img src="https://store.supercell.com/public/google-play-badge_ru-7NHUGVX6.png" alt="Google Play"></a>
-                </div>
-            </div>
-
-            <div class="footer-legal-section">
-                <a href="#">Условия пользования</a>
-                <a href="#">Политика конфиденциальности</a>
-                <a href="#">Руководство для родителей</a>
-                <a href="#">Правила безопасной и честной игры</a>
-                <a href="#">Заявление о доступности</a>
-                <a href="#">Управление файлами cookie</a>
-            </div>
-
-            <div class="footer-bottom-row">
-                <div class="footer-address">
-                    Supercell Oy<br>
-                    Jätkäsaarenlaituri 1<br>
-                    00180 Helsinki<br>
-                    Finland<br>
-                    Business ID 2336509-6
-                </div>
-                <div class="footer-logo-placeholder">
-                    <img src="https://store.supercell.com/public/supercell-logo-white-VUO22QY7.svg" alt="Supercell">
-                </div>
-            </div>
-        </div>
-    </footer>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clash of Clans</title>
-</head>
-<body>
-    <h1>Clash of Clans</h1>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clash Royale</title>
-</head>
-<body>
-    <h1>Clash Royale</h1>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hay Day</title>
-</head>
-<body>
-    <h1>Hay Day</h1>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Store</title>
-    <style>
-        :root {
-            --bg-body: #181920;
-            --bg-header: #0d0e12;
-            --bg-card: #24252e;
-            --bg-card-hover: #2d2f3a;
-            --text-primary: #ffffff;
-            --text-secondary: #8c8f99;
-            --footer-bg: #000000;
-            --border-subtle: rgba(255, 255, 255, 0.16);
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-body);
-            color: var(--text-primary);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        header {
-            background-color: var(--bg-header);
-            padding: 14px 20px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-        }
-
-        .header-inner {
-            max-width: 960px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-        }
-
-        .logo-store {
-            display: inline-flex;
-            align-items: center;
-            height: 40px;
-        }
-
-        .logo-store img {
-            height: 100%;
-            width: auto;
-            display: block;
-        }
-
-        main {
+        /* Главная */
+        main.home-view {
             flex: 1;
             max-width: 820px;
             width: 100%;
@@ -714,9 +114,7 @@
         .card-artwork {
             width: 100%;
             aspect-ratio: 4 / 4.3;
-            position: relative;
             overflow: hidden;
-            background-color: transparent;
         }
 
         .card-artwork img {
@@ -730,7 +128,6 @@
         .card-footer {
             padding: 16px 12px;
             text-align: center;
-            background-color: transparent;
         }
 
         .card-footer h2 {
@@ -740,6 +137,43 @@
             letter-spacing: 0.2px;
         }
 
+        /* Страница Brawl Stars (только фон + заголовок) */
+        main.brawl-view {
+            flex: 1;
+            min-height: 62vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 50% 30%, rgba(255, 196, 0, 0.18), transparent 55%),
+                linear-gradient(180deg, rgba(13, 14, 18, 0.45) 0%, rgba(24, 25, 32, 0.95) 100%),
+                url("https://store.supercell.com/public/brawlstars-mobile-EJTAQ5GX.webp") center top / cover no-repeat;
+        }
+
+        .brawl-title {
+            font-size: clamp(2rem, 5vw, 3.25rem);
+            font-weight: 800;
+            text-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
+            padding: 0 16px;
+            text-align: center;
+        }
+
+        /* Пустые страницы остальных игр */
+        main.empty-view {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 16px;
+        }
+
+        main.empty-view h1 {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 800;
+            text-align: center;
+        }
+
+        /* Подвал */
         footer {
             background-color: var(--footer-bg);
             color: #ffffff;
@@ -766,16 +200,11 @@
             margin-bottom: 14px;
         }
 
-        .socials-list,
-        .stores-list {
+        .socials-list {
             display: flex;
             align-items: center;
             gap: 22px;
             flex-wrap: wrap;
-        }
-
-        .stores-list {
-            gap: 12px;
         }
 
         .socials-list a,
@@ -795,6 +224,13 @@
             height: 20px;
             width: auto;
             display: block;
+        }
+
+        .stores-list {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .stores-list img {
@@ -857,15 +293,16 @@
 <body>
     <header>
         <div class="header-inner">
-            <a href="./" class="logo-store">
+            <a href="#/" class="logo-store">
                 <img src="https://store.supercell.com/public/store_logo_light-EQENP7OD.svg" alt="STORE">
             </a>
+            <a href="#/" id="backLink" class="back-link hidden">← На главную</a>
         </div>
     </header>
 
-    <main>
+    <main id="view-home" class="home-view">
         <div class="games-grid">
-            <a href="./brawl-stars/" class="game-card">
+            <a href="#/brawl-stars" class="game-card">
                 <div class="card-artwork">
                     <img src="https://store.supercell.com/public/brawlstars-mobile-EJTAQ5GX.webp" alt="Brawl Stars">
                 </div>
@@ -874,7 +311,7 @@
                 </div>
             </a>
 
-            <a href="./clash-of-clans/" class="game-card">
+            <a href="#/clash-of-clans" class="game-card">
                 <div class="card-artwork">
                     <img src="https://store.supercell.com/public/clashofclans-mobile-XVOJZAD5.webp" alt="Clash of Clans">
                 </div>
@@ -883,7 +320,7 @@
                 </div>
             </a>
 
-            <a href="./clash-royale/" class="game-card">
+            <a href="#/clash-royale" class="game-card">
                 <div class="card-artwork">
                     <img src="https://store.supercell.com/public/clashroyale-mobile-JRODZ3CS.webp" alt="Clash Royale">
                 </div>
@@ -892,7 +329,7 @@
                 </div>
             </a>
 
-            <a href="./hay-day/" class="game-card">
+            <a href="#/hay-day" class="game-card">
                 <div class="card-artwork">
                     <img src="https://store.supercell.com/public/hayday-mobile-RDQYKY3M.webp" alt="Hay Day">
                 </div>
@@ -901,6 +338,14 @@
                 </div>
             </a>
         </div>
+    </main>
+
+    <main id="view-brawl" class="brawl-view hidden">
+        <h1 class="brawl-title">Brawl Stars</h1>
+    </main>
+
+    <main id="view-empty" class="empty-view hidden">
+        <h1 id="emptyTitle"></h1>
     </main>
 
     <footer>
@@ -948,5 +393,44 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        const titles = {
+            "clash-of-clans": "Clash of Clans",
+            "clash-royale": "Clash Royale",
+            "hay-day": "Hay Day"
+        };
+
+        const homeView = document.getElementById("view-home");
+        const brawlView = document.getElementById("view-brawl");
+        const emptyView = document.getElementById("view-empty");
+        const emptyTitle = document.getElementById("emptyTitle");
+        const backLink = document.getElementById("backLink");
+
+        function render() {
+            const route = (location.hash || "#/").replace(/^#\/?/, "").replace(/\/+$/, "");
+
+            homeView.classList.add("hidden");
+            brawlView.classList.add("hidden");
+            emptyView.classList.add("hidden");
+            backLink.classList.toggle("hidden", route === "");
+
+            if (route === "") {
+                homeView.classList.remove("hidden");
+                document.title = "Store";
+            } else if (route === "brawl-stars") {
+                brawlView.classList.remove("hidden");
+                document.title = "Brawl Stars — Store";
+            } else {
+                const name = titles[route] || route;
+                emptyTitle.textContent = name;
+                emptyView.classList.remove("hidden");
+                document.title = name;
+            }
+        }
+
+        window.addEventListener("hashchange", render);
+        render();
+    </script>
 </body>
 </html>
